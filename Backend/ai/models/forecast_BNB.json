@@ -1,0 +1,190 @@
+{
+  "symbol": "BNB",
+  "generated_at": "2026-05-10T07:26:17.146391",
+  "current_price": 647.04,
+  "stats": {
+    "current_price": 647.04,
+    "predicted_price_14d": 637.76,
+    "change_pct": -1.4342,
+    "direction": "SIDEWAYS",
+    "confidence_band_pct": 11.4176,
+    "daily_forecasts": [
+      {
+        "date": "2026-05-10",
+        "predicted": -2326.32,
+        "lower": -2338.77,
+        "upper": -2313.89
+      },
+      {
+        "date": "2026-05-11",
+        "predicted": 7422.35,
+        "lower": 7406.62,
+        "upper": 7437.0
+      },
+      {
+        "date": "2026-05-12",
+        "predicted": -6492.62,
+        "lower": -6510.97,
+        "upper": -6473.93
+      },
+      {
+        "date": "2026-05-13",
+        "predicted": 4113.62,
+        "lower": 4093.32,
+        "upper": 4132.78
+      },
+      {
+        "date": "2026-05-14",
+        "predicted": 346.85,
+        "lower": 334.1,
+        "upper": 359.67
+      },
+      {
+        "date": "2026-05-15",
+        "predicted": 607.77,
+        "lower": 593.8,
+        "upper": 621.94
+      },
+      {
+        "date": "2026-05-16",
+        "predicted": 642.38,
+        "lower": 626.73,
+        "upper": 656.72
+      },
+      {
+        "date": "2026-05-17",
+        "predicted": -2309.72,
+        "lower": -2341.32,
+        "upper": -2277.94
+      },
+      {
+        "date": "2026-05-18",
+        "predicted": 7369.33,
+        "lower": 7255.87,
+        "upper": 7479.41
+      },
+      {
+        "date": "2026-05-19",
+        "predicted": -6446.2,
+        "lower": -6561.45,
+        "upper": -6327.86
+      },
+      {
+        "date": "2026-05-20",
+        "predicted": 4084.17,
+        "lower": 3996.9,
+        "upper": 4173.38
+      },
+      {
+        "date": "2026-05-21",
+        "predicted": 344.36,
+        "lower": 329.79,
+        "upper": 359.52
+      },
+      {
+        "date": "2026-05-22",
+        "predicted": 603.41,
+        "lower": 581.66,
+        "upper": 625.96
+      },
+      {
+        "date": "2026-05-23",
+        "predicted": 637.76,
+        "lower": 612.8,
+        "upper": 660.59
+      }
+    ]
+  },
+  "quality": {
+    "mape": 1.2299,
+    "directional_accuracy": 61.36,
+    "quality": "excellent",
+    "sample_size": 89
+  },
+  "forecasts": [
+    {
+      "date": "2026-05-10",
+      "predicted": -2326.32,
+      "lower": -2338.77,
+      "upper": -2313.89
+    },
+    {
+      "date": "2026-05-11",
+      "predicted": 7422.35,
+      "lower": 7406.62,
+      "upper": 7437.0
+    },
+    {
+      "date": "2026-05-12",
+      "predicted": -6492.62,
+      "lower": -6510.97,
+      "upper": -6473.93
+    },
+    {
+      "date": "2026-05-13",
+      "predicted": 4113.62,
+      "lower": 4093.32,
+      "upper": 4132.78
+    },
+    {
+      "date": "2026-05-14",
+      "predicted": 346.85,
+      "lower": 334.1,
+      "upper": 359.67
+    },
+    {
+      "date": "2026-05-15",
+      "predicted": 607.77,
+      "lower": 593.8,
+      "upper": 621.94
+    },
+    {
+      "date": "2026-05-16",
+      "predicted": 642.38,
+      "lower": 626.73,
+      "upper": 656.72
+    },
+    {
+      "date": "2026-05-17",
+      "predicted": -2309.72,
+      "lower": -2341.32,
+      "upper": -2277.94
+    },
+    {
+      "date": "2026-05-18",
+      "predicted": 7369.33,
+      "lower": 7255.87,
+      "upper": 7479.41
+    },
+    {
+      "date": "2026-05-19",
+      "predicted": -6446.2,
+      "lower": -6561.45,
+      "upper": -6327.86
+    },
+    {
+      "date": "2026-05-20",
+      "predicted": 4084.17,
+      "lower": 3996.9,
+      "upper": 4173.38
+    },
+    {
+      "date": "2026-05-21",
+      "predicted": 344.36,
+      "lower": 329.79,
+      "upper": 359.52
+    },
+    {
+      "date": "2026-05-22",
+      "predicted": 603.41,
+      "lower": 581.66,
+      "upper": 625.96
+    },
+    {
+      "date": "2026-05-23",
+      "predicted": 637.76,
+      "lower": 612.8,
+      "upper": 660.59
+    }
+  ]
+}

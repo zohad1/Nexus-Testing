@@ -1,0 +1,37 @@
+{
+  "symbol": "DOGE",
+  "trained_at": "2026-05-12T11:14:09.293785",
+  "n_samples": 395,
+  "n_features": 15,
+  "feature_names": [
+    "price_change_1h",
+    "price_change_4h",
+    "price_change_24h",
+    "price_change_7d",
+    "volume_ratio_24h",
+    "volume_ratio_7d",
+    "volatility_1d",
+    "volatility_7d",
+    "volatility_ratio",
+    "price_vs_sma20",
+    "price_vs_sma50",
+    "price_momentum",
+    "price_acceleration",
+    "volume_trend",
+    "price_range_ratio"
+  ],
+  "anomaly_rate": 0.05063291139240506,
+  "score_mean": -0.4185197977421366,
+  "score_std": 0.0811391316743441,
+  "score_min": -0.6819396018899477,
+  "score_max": -0.3419793567722319,
+  "if_params": {
+    "n_estimators": 200,
+    "max_samples": "auto",
+    "contamination": 0.05,
+    "max_features": 1.0,
+    "bootstrap": false,
+    "random_state": 42,
+    "n_jobs": -1
+  }
+}

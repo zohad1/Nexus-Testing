@@ -1,0 +1,190 @@
+{
+  "symbol": "DOGE",
+  "generated_at": "2026-05-10T07:26:20.161965",
+  "current_price": 0.11,
+  "stats": {
+    "current_price": 0.11,
+    "predicted_price_14d": 0.12,
+    "change_pct": 10.6725,
+    "direction": "BULLISH",
+    "confidence_band_pct": 7.2464,
+    "daily_forecasts": [
+      {
+        "date": "2026-05-10",
+        "predicted": 0.29,
+        "lower": 0.29,
+        "upper": 0.29
+      },
+      {
+        "date": "2026-05-11",
+        "predicted": -0.28,
+        "lower": -0.28,
+        "upper": -0.27
+      },
+      {
+        "date": "2026-05-12",
+        "predicted": 0.51,
+        "lower": 0.51,
+        "upper": 0.51
+      },
+      {
+        "date": "2026-05-13",
+        "predicted": -0.07,
+        "lower": -0.07,
+        "upper": -0.06
+      },
+      {
+        "date": "2026-05-14",
+        "predicted": 0.12,
+        "lower": 0.12,
+        "upper": 0.13
+      },
+      {
+        "date": "2026-05-15",
+        "predicted": 0.12,
+        "lower": 0.11,
+        "upper": 0.12
+      },
+      {
+        "date": "2026-05-16",
+        "predicted": 0.11,
+        "lower": 0.11,
+        "upper": 0.12
+      },
+      {
+        "date": "2026-05-17",
+        "predicted": 0.3,
+        "lower": 0.3,
+        "upper": 0.31
+      },
+      {
+        "date": "2026-05-18",
+        "predicted": -0.29,
+        "lower": -0.3,
+        "upper": -0.29
+      },
+      {
+        "date": "2026-05-19",
+        "predicted": 0.54,
+        "lower": 0.53,
+        "upper": 0.54
+      },
+      {
+        "date": "2026-05-20",
+        "predicted": -0.07,
+        "lower": -0.08,
+        "upper": -0.07
+      },
+      {
+        "date": "2026-05-21",
+        "predicted": 0.13,
+        "lower": 0.13,
+        "upper": 0.14
+      },
+      {
+        "date": "2026-05-22",
+        "predicted": 0.12,
+        "lower": 0.12,
+        "upper": 0.13
+      },
+      {
+        "date": "2026-05-23",
+        "predicted": 0.12,
+        "lower": 0.12,
+        "upper": 0.12
+      }
+    ]
+  },
+  "quality": {
+    "mape": 2.1041,
+    "directional_accuracy": 64.37,
+    "quality": "excellent",
+    "sample_size": 88
+  },
+  "forecasts": [
+    {
+      "date": "2026-05-10",
+      "predicted": 0.29,
+      "lower": 0.29,
+      "upper": 0.29
+    },
+    {
+      "date": "2026-05-11",
+      "predicted": -0.28,
+      "lower": -0.28,
+      "upper": -0.27
+    },
+    {
+      "date": "2026-05-12",
+      "predicted": 0.51,
+      "lower": 0.51,
+      "upper": 0.51
+    },
+    {
+      "date": "2026-05-13",
+      "predicted": -0.07,
+      "lower": -0.07,
+      "upper": -0.06
+    },
+    {
+      "date": "2026-05-14",
+      "predicted": 0.12,
+      "lower": 0.12,
+      "upper": 0.13
+    },
+    {
+      "date": "2026-05-15",
+      "predicted": 0.12,
+      "lower": 0.11,
+      "upper": 0.12
+    },
+    {
+      "date": "2026-05-16",
+      "predicted": 0.11,
+      "lower": 0.11,
+      "upper": 0.12
+    },
+    {
+      "date": "2026-05-17",
+      "predicted": 0.3,
+      "lower": 0.3,
+      "upper": 0.31
+    },
+    {
+      "date": "2026-05-18",
+      "predicted": -0.29,
+      "lower": -0.3,
+      "upper": -0.29
+    },
+    {
+      "date": "2026-05-19",
+      "predicted": 0.54,
+      "lower": 0.53,
+      "upper": 0.54
+    },
+    {
+      "date": "2026-05-20",
+      "predicted": -0.07,
+      "lower": -0.08,
+      "upper": -0.07
+    },
+    {
+      "date": "2026-05-21",
+      "predicted": 0.13,
+      "lower": 0.13,
+      "upper": 0.14
+    },
+    {
+      "date": "2026-05-22",
+      "predicted": 0.12,
+      "lower": 0.12,
+      "upper": 0.13
+    },
+    {
+      "date": "2026-05-23",
+      "predicted": 0.12,
+      "lower": 0.12,
+      "upper": 0.12
+    }
+  ]
+}

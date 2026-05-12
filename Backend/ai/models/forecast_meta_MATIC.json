@@ -1,0 +1,19 @@
+{
+  "symbol": "MATIC",
+  "trained_at": "2026-05-10T07:33:00.386521",
+  "n_samples": 26,
+  "mape": 10.6705,
+  "quality": "acceptable",
+  "direction": "BULLISH",
+  "change_pct": 17.0092,
+  "params": {
+    "changepoint_prior_scale": 0.15,
+    "seasonality_prior_scale": 10.0,
+    "holidays_prior_scale": 10.0,
+    "seasonality_mode": "multiplicative",
+    "interval_width": 0.8,
+    "daily_seasonality": false,
+    "weekly_seasonality": true,
+    "yearly_seasonality": false
+  }
+}

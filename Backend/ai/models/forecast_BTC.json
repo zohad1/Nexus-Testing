@@ -1,0 +1,190 @@
+{
+  "symbol": "BTC",
+  "generated_at": "2026-05-10T07:26:15.647567",
+  "current_price": 80312.0,
+  "stats": {
+    "current_price": 80312.0,
+    "predicted_price_14d": 83311.9,
+    "change_pct": 3.7353,
+    "direction": "BULLISH",
+    "confidence_band_pct": 5.3945,
+    "daily_forecasts": [
+      {
+        "date": "2026-05-10",
+        "predicted": 32081.74,
+        "lower": 30501.58,
+        "upper": 33760.19
+      },
+      {
+        "date": "2026-05-11",
+        "predicted": 195391.91,
+        "lower": 193705.17,
+        "upper": 197143.59
+      },
+      {
+        "date": "2026-05-12",
+        "predicted": -43312.1,
+        "lower": -45053.8,
+        "upper": -41727.33
+      },
+      {
+        "date": "2026-05-13",
+        "predicted": 145533.35,
+        "lower": 143770.84,
+        "upper": 147222.1
+      },
+      {
+        "date": "2026-05-14",
+        "predicted": 75314.59,
+        "lower": 73466.91,
+        "upper": 76863.19
+      },
+      {
+        "date": "2026-05-15",
+        "predicted": 80031.87,
+        "lower": 78336.48,
+        "upper": 81787.63
+      },
+      {
+        "date": "2026-05-16",
+        "predicted": 81811.67,
+        "lower": 79961.93,
+        "upper": 83678.61
+      },
+      {
+        "date": "2026-05-17",
+        "predicted": 32679.44,
+        "lower": 30934.24,
+        "upper": 34449.77
+      },
+      {
+        "date": "2026-05-18",
+        "predicted": 199022.48,
+        "lower": 195975.69,
+        "upper": 202274.66
+      },
+      {
+        "date": "2026-05-19",
+        "predicted": -44114.75,
+        "lower": -46071.3,
+        "upper": -42226.2
+      },
+      {
+        "date": "2026-05-20",
+        "predicted": 148223.23,
+        "lower": 144949.17,
+        "upper": 151648.16
+      },
+      {
+        "date": "2026-05-21",
+        "predicted": 76702.95,
+        "lower": 74429.99,
+        "upper": 79108.62
+      },
+      {
+        "date": "2026-05-22",
+        "predicted": 81503.32,
+        "lower": 78697.91,
+        "upper": 84370.27
+      },
+      {
+        "date": "2026-05-23",
+        "predicted": 83311.9,
+        "lower": 80363.64,
+        "upper": 86269.62
+      }
+    ]
+  },
+  "quality": {
+    "mape": 1.4638,
+    "directional_accuracy": 63.64,
+    "quality": "excellent",
+    "sample_size": 89
+  },
+  "forecasts": [
+    {
+      "date": "2026-05-10",
+      "predicted": 32081.74,
+      "lower": 30501.58,
+      "upper": 33760.19
+    },
+    {
+      "date": "2026-05-11",
+      "predicted": 195391.91,
+      "lower": 193705.17,
+      "upper": 197143.59
+    },
+    {
+      "date": "2026-05-12",
+      "predicted": -43312.1,
+      "lower": -45053.8,
+      "upper": -41727.33
+    },
+    {
+      "date": "2026-05-13",
+      "predicted": 145533.35,
+      "lower": 143770.84,
+      "upper": 147222.1
+    },
+    {
+      "date": "2026-05-14",
+      "predicted": 75314.59,
+      "lower": 73466.91,
+      "upper": 76863.19
+    },
+    {
+      "date": "2026-05-15",
+      "predicted": 80031.87,
+      "lower": 78336.48,
+      "upper": 81787.63
+    },
+    {
+      "date": "2026-05-16",
+      "predicted": 81811.67,
+      "lower": 79961.93,
+      "upper": 83678.61
+    },
+    {
+      "date": "2026-05-17",
+      "predicted": 32679.44,
+      "lower": 30934.24,
+      "upper": 34449.77
+    },
+    {
+      "date": "2026-05-18",
+      "predicted": 199022.48,
+      "lower": 195975.69,
+      "upper": 202274.66
+    },
+    {
+      "date": "2026-05-19",
+      "predicted": -44114.75,
+      "lower": -46071.3,
+      "upper": -42226.2
+    },
+    {
+      "date": "2026-05-20",
+      "predicted": 148223.23,
+      "lower": 144949.17,
+      "upper": 151648.16
+    },
+    {
+      "date": "2026-05-21",
+      "predicted": 76702.95,
+      "lower": 74429.99,
+      "upper": 79108.62
+    },
+    {
+      "date": "2026-05-22",
+      "predicted": 81503.32,
+      "lower": 78697.91,
+      "upper": 84370.27
+    },
+    {
+      "date": "2026-05-23",
+      "predicted": 83311.9,
+      "lower": 80363.64,
+      "upper": 86269.62
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "symbol": "BTC",
+  "trained_at": "2026-05-10T07:26:15.647567",
+  "n_samples": 89,
+  "mape": 1.4638,
+  "quality": "excellent",
+  "direction": "BULLISH",
+  "change_pct": 3.7353,
+  "params": {
+    "changepoint_prior_scale": 0.15,
+    "seasonality_prior_scale": 10.0,
+    "holidays_prior_scale": 10.0,
+    "seasonality_mode": "multiplicative",
+    "interval_width": 0.8,
+    "daily_seasonality": false,
+    "weekly_seasonality": true,
+    "yearly_seasonality": false
+  }
+}

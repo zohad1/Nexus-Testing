@@ -1,0 +1,190 @@
+{
+  "symbol": "ETH",
+  "generated_at": "2026-05-10T07:26:16.404026",
+  "current_price": 2307.26,
+  "stats": {
+    "current_price": 2307.26,
+    "predicted_price_14d": 2283.12,
+    "change_pct": -1.0463,
+    "direction": "SIDEWAYS",
+    "confidence_band_pct": 7.8577,
+    "daily_forecasts": [
+      {
+        "date": "2026-05-10",
+        "predicted": 612.32,
+        "lower": 551.22,
+        "upper": 680.06
+      },
+      {
+        "date": "2026-05-11",
+        "predicted": 6252.2,
+        "lower": 6186.32,
+        "upper": 6319.0
+      },
+      {
+        "date": "2026-05-12",
+        "predicted": -1921.92,
+        "lower": -1987.05,
+        "upper": -1854.2
+      },
+      {
+        "date": "2026-05-13",
+        "predicted": 4503.22,
+        "lower": 4434.43,
+        "upper": 4571.46
+      },
+      {
+        "date": "2026-05-14",
+        "predicted": 2065.07,
+        "lower": 1991.74,
+        "upper": 2132.41
+      },
+      {
+        "date": "2026-05-15",
+        "predicted": 2267.48,
+        "lower": 2194.25,
+        "upper": 2334.98
+      },
+      {
+        "date": "2026-05-16",
+        "predicted": 2295.16,
+        "lower": 2219.09,
+        "upper": 2369.24
+      },
+      {
+        "date": "2026-05-17",
+        "predicted": 609.12,
+        "lower": 548.2,
+        "upper": 679.84
+      },
+      {
+        "date": "2026-05-18",
+        "predicted": 6219.53,
+        "lower": 6062.35,
+        "upper": 6376.94
+      },
+      {
+        "date": "2026-05-19",
+        "predicted": -1911.87,
+        "lower": -1997.18,
+        "upper": -1827.82
+      },
+      {
+        "date": "2026-05-20",
+        "predicted": 4479.66,
+        "lower": 4325.64,
+        "upper": 4620.26
+      },
+      {
+        "date": "2026-05-21",
+        "predicted": 2054.26,
+        "lower": 1962.16,
+        "upper": 2156.56
+      },
+      {
+        "date": "2026-05-22",
+        "predicted": 2255.6,
+        "lower": 2139.0,
+        "upper": 2366.5
+      },
+      {
+        "date": "2026-05-23",
+        "predicted": 2283.12,
+        "lower": 2162.1,
+        "upper": 2405.21
+      }
+    ]
+  },
+  "quality": {
+    "mape": 1.8434,
+    "directional_accuracy": 62.5,
+    "quality": "excellent",
+    "sample_size": 89
+  },
+  "forecasts": [
+    {
+      "date": "2026-05-10",
+      "predicted": 612.32,
+      "lower": 551.22,
+      "upper": 680.06
+    },
+    {
+      "date": "2026-05-11",
+      "predicted": 6252.2,
+      "lower": 6186.32,
+      "upper": 6319.0
+    },
+    {
+      "date": "2026-05-12",
+      "predicted": -1921.92,
+      "lower": -1987.05,
+      "upper": -1854.2
+    },
+    {
+      "date": "2026-05-13",
+      "predicted": 4503.22,
+      "lower": 4434.43,
+      "upper": 4571.46
+    },
+    {
+      "date": "2026-05-14",
+      "predicted": 2065.07,
+      "lower": 1991.74,
+      "upper": 2132.41
+    },
+    {
+      "date": "2026-05-15",
+      "predicted": 2267.48,
+      "lower": 2194.25,
+      "upper": 2334.98
+    },
+    {
+      "date": "2026-05-16",
+      "predicted": 2295.16,
+      "lower": 2219.09,
+      "upper": 2369.24
+    },
+    {
+      "date": "2026-05-17",
+      "predicted": 609.12,
+      "lower": 548.2,
+      "upper": 679.84
+    },
+    {
+      "date": "2026-05-18",
+      "predicted": 6219.53,
+      "lower": 6062.35,
+      "upper": 6376.94
+    },
+    {
+      "date": "2026-05-19",
+      "predicted": -1911.87,
+      "lower": -1997.18,
+      "upper": -1827.82
+    },
+    {
+      "date": "2026-05-20",
+      "predicted": 4479.66,
+      "lower": 4325.64,
+      "upper": 4620.26
+    },
+    {
+      "date": "2026-05-21",
+      "predicted": 2054.26,
+      "lower": 1962.16,
+      "upper": 2156.56
+    },
+    {
+      "date": "2026-05-22",
+      "predicted": 2255.6,
+      "lower": 2139.0,
+      "upper": 2366.5
+    },
+    {
+      "date": "2026-05-23",
+      "predicted": 2283.12,
+      "lower": 2162.1,
+      "upper": 2405.21
+    }
+  ]
+}

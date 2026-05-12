@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* ── Page / card backgrounds ──────────────────────────────── */
+  --bg-page:     #EDEEF0;   /* page canvas — clearly off-white  */
+  --bg-base:     #EDEEF0;   /* alias                            */
+  --bg-card:     #FFFFFF;   /* card surface                     */
+  --bg-surface:  #F4F5F7;   /* subtle inset / table head        */
+  --bg-elevated: #EDEEF0;   /* chips, tags, secondary fills     */
+  --bg-hover:    #E8E9EC;   /* hover states                     */
+  --bg-active:   #DDDEE2;   /* pressed / active                 */
+
+  /* ── Borders — clearly visible ───────────────────────────── */
+  --border-subtle: rgba(0,0,0,0.10);   /* card outer rings        */
+  --border-base:   rgba(0,0,0,0.15);   /* inputs, dividers        */
+  --border-strong: rgba(0,0,0,0.24);   /* emphasis borders        */
+
+  /* ── Text ────────────────────────────────────────────────── */
+  --text-primary:   #0A0A0A;
+  --text-secondary: #374151;
+  --text-muted:     #6B7280;
+
+  /* ── Status ──────────────────────────────────────────────── */
+  --positive:        #16A34A;
+  --positive-bg:     rgba(22,163,74,0.08);
+  --positive-border: rgba(22,163,74,0.22);
+
+  --negative:        #DC2626;
+  --negative-bg:     rgba(220,38,38,0.08);
+  --negative-border: rgba(220,38,38,0.22);
+
+  --warning:        #D97706;
+  --warning-bg:     rgba(217,119,6,0.08);
+  --warning-border: rgba(217,119,6,0.25);
+
+  /* ── Accent ──────────────────────────────────────────────── */
+  --accent:        #0A0A0A;
+  --accent-dim:    rgba(0,0,0,0.07);
+  --accent-border: rgba(0,0,0,0.16);
+
+  /* ── Sidebar ─────────────────────────────────────────────── */
+  --sidebar-bg:     #FFFFFF;
+  --sidebar-border: rgba(0,0,0,0.12);
+
+  /* ── Radius ──────────────────────────────────────────────── */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* ── Typography ──────────────────────────────────────────── */
+  --font-body:    'Inter', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+  --font-display: 'Syne', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--bg-page);
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input, textarea, select {
+  font-family: inherit;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.14); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.26); }
+
+/* ── Animations ──────────────────────────────────────────────── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+@keyframes skelShimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

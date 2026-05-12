@@ -1,0 +1,19 @@
+{
+  "symbol": "AVAX",
+  "trained_at": "2026-05-10T07:26:20.980649",
+  "n_samples": 88,
+  "mape": 1.9786,
+  "quality": "excellent",
+  "direction": "SIDEWAYS",
+  "change_pct": -1.626,
+  "params": {
+    "changepoint_prior_scale": 0.15,
+    "seasonality_prior_scale": 10.0,
+    "holidays_prior_scale": 10.0,
+    "seasonality_mode": "multiplicative",
+    "interval_width": 0.8,
+    "daily_seasonality": false,
+    "weekly_seasonality": true,
+    "yearly_seasonality": false
+  }
+}

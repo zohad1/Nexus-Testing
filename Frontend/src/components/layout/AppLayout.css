@@ -1,0 +1,153 @@
+/* ── App Shell Grid ──────────────────────────────────────────────────────── */
+.app-shell {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: 32px 64px 1fr;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: var(--bg-base);
+}
+
+/* TickerBar: full-width first row */
+.app-shell > .ticker-bar-row {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  z-index: 60;
+}
+
+/* Sidebar spans rows 2 and 3 */
+.app-shell > nav {
+  grid-column: 1;
+  grid-row: 2 / span 2;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* TopBar: row 2, center column */
+.app-shell > header {
+  grid-column: 2;
+  grid-row: 2;
+  z-index: 50;
+}
+
+/* Main content: row 3, center, scrollable */
+.app-main {
+  grid-column: 2;
+  grid-row: 3;
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: 100%;
+  background: var(--bg-base);
+}
+
+.app-main-inner {
+  min-height: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+/* Right alerts panel spans rows 2 and 3 */
+.app-shell > aside {
+  grid-column: 3;
+  grid-row: 2 / span 2;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ── Ticker animation ────────────────────────────────────────────────────── */
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-inner {
+  animation: ticker 35s linear infinite;
+}
+
+/* ── Keyframes ───────────────────────────────────────────────────────────── */
+
+@keyframes navBarIn {
+  from { transform: scaleY(0); transform-origin: top; }
+  to   { transform: scaleY(1); transform-origin: top; }
+}
+
+@keyframes tooltipIn {
+  from { opacity: 0; transform: translateY(-50%) translateX(-4px); }
+  to   { opacity: 1; transform: translateY(-50%) translateX(0); }
+}
+
+@keyframes spinRefresh {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes pulseGreenDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.55; transform: scale(0.8); }
+}
+
+@keyframes pulseRedDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.55; transform: scale(0.8); }
+}
+
+@keyframes bellBadgePulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.18); }
+}
+
+@keyframes criticalBorderPulse {
+  0%, 100% { border-left-color: var(--negative); }
+  50%       { border-left-color: rgba(239, 68, 68, 0.3); }
+}
+
+/* ── TopBar elements ─────────────────────────────────────────────────────── */
+
+.topbar-pulse-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--positive);
+  flex-shrink: 0;
+  animation: pulseGreenDot 2.5s ease-in-out infinite;
+}
+
+.topbar-bell-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--negative);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* ── Alerts panel elements ───────────────────────────────────────────────── */
+
+.alerts-pulse-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--negative);
+  flex-shrink: 0;
+  animation: pulseRedDot 2.5s ease-in-out infinite;
+}
+
+.alerts-scroll-area {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0,0,0,0.15) transparent;
+}
+
+.alert-card-critical {
+  animation: criticalBorderPulse 2.5s ease-in-out infinite;
+}

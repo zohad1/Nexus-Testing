@@ -1,0 +1,8 @@
+{
+  "test_accuracy": 0.5186033248901367,
+  "test_loss": 0.9581737518310547,
+  "best_val_acc": 0.5463652014732361,
+  "epochs_trained": 10,
+  "training_size": 16304,
+  "dataset": "DLT-Sentiment-News"
+}

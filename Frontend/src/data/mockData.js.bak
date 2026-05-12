@@ -1,0 +1,711 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   NEXUS — Central Mock Data
+   All pages import from here. No page defines its own data.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Internal Helpers ───────────────────────────────────────────────────── */
+
+/** Format a Date N days from today as 'Mon D' (negative N = future) */
+function formatDate(daysAgo) {
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const d = new Date();
+  d.setDate(d.getDate() - daysAgo);
+  return `${months[d.getMonth()]} ${d.getDate()}`;
+}
+
+function clamp(v, min, max) {
+  return Math.max(min, Math.min(max, v));
+}
+
+/**
+ * Generate OHLCV price history.
+ * trend: 'up' | 'down' | 'flat'
+ * Returns [{ date, open, close, high, low, volume, value }] oldest → newest
+ */
+function generatePriceHistory(startPrice, days, trend) {
+  const drift = trend === 'up' ? 0.003 : trend === 'down' ? -0.003 : 0.0001;
+  const points = [];
+  let price = startPrice;
+
+  for (let i = 0; i < days; i++) {
+    const daysAgo   = days - 1 - i;
+    const open      = price * (1 + (Math.random() * 0.006 - 0.003));
+    const dailyRet  = drift + (Math.random() * 0.038 - 0.019);
+    const close     = open * (1 + dailyRet);
+    const high      = Math.max(open, close) * (1 + Math.random() * 0.012);
+    const low       = Math.min(open, close) * (1 - Math.random() * 0.012);
+    const volume    = Math.floor(5_000_000 + Math.random() * 20_000_000);
+
+    points.push({
+      date:   formatDate(daysAgo),
+      open:   parseFloat(open.toFixed(2)),
+      close:  parseFloat(close.toFixed(2)),
+      high:   parseFloat(high.toFixed(2)),
+      low:    parseFloat(low.toFixed(2)),
+      volume,
+      value:  parseFloat(close.toFixed(2)),
+    });
+
+    price = close;
+  }
+  return points;
+}
+
+/**
+ * Generate portfolio value + benchmark history (30 days).
+ * Returns [{ date, value, benchmark }] oldest → newest
+ */
+function generatePortfolioHistory() {
+  const startValue      = 4_050_000;
+  const endValue        = 4_285_320;
+  const startBenchmark  = 3_980_000;
+  const endBenchmark    = 4_110_000;
+  const days = 30;
+  const points = [];
+
+  for (let i = 0; i < days; i++) {
+    const daysAgo = days - 1 - i;
+    const t       = (i + 1) / days;
+    const noise   = (Math.random() - 0.5) * 28_000;
+    const bNoise  = (Math.random() - 0.5) * 20_000;
+
+    points.push({
+      date:      formatDate(daysAgo),
+      value:     Math.round(startValue + (endValue - startValue) * t + noise),
+      benchmark: Math.round(startBenchmark + (endBenchmark - startBenchmark) * t + bNoise),
+    });
+  }
+
+  // Pin exact endpoints
+  points[0].value           = startValue;
+  points[0].benchmark       = startBenchmark;
+  points[days - 1].value    = endValue;
+  points[days - 1].benchmark = endBenchmark;
+
+  return points;
+}
+
+/**
+ * Generate daily sentiment history with mean-reversion.
+ * Returns [{ date, score, articleCount, positiveCount, negativeCount }]
+ */
+function generateSentimentHistory(baseScore, days) {
+  const points = [];
+  let score = clamp(baseScore + (Math.random() * 0.28 - 0.14), -1, 1);
+
+  for (let i = 0; i < days; i++) {
+    const daysAgo = days - 1 - i;
+    score = clamp(
+      score + (baseScore - score) * 0.15 + (Math.random() * 0.22 - 0.11),
+      -1, 1,
+    );
+    const articleCount  = Math.floor(25 + Math.random() * 75);
+    const posRatio      = (score + 1) / 2;
+    const positiveCount = Math.round(articleCount * posRatio);
+    const negativeCount = articleCount - positiveCount;
+
+    points.push({
+      date: formatDate(daysAgo),
+      score: parseFloat(score.toFixed(3)),
+      articleCount,
+      positiveCount,
+      negativeCount,
+    });
+  }
+  return points;
+}
+
+/**
+ * Generate efficient frontier — 60 (volatility, return, sharpe) points.
+ * Volatility 8–28 %, return follows inverted-parabola peak near vol ~15.
+ */
+function generateEfficientFrontier() {
+  const points = [];
+  for (let i = 0; i < 60; i++) {
+    const vol = 8 + (20 / 59) * i;
+    const ret = -0.015 * vol * vol + 0.8 * vol + 1.5 + (Math.random() * 0.4 - 0.2);
+    points.push({
+      volatility: parseFloat(vol.toFixed(2)),
+      return:     parseFloat(ret.toFixed(2)),
+      sharpe:     parseFloat((ret / vol).toFixed(3)),
+    });
+  }
+  return points;
+}
+
+/**
+ * Generate historical (60d) + forecast (horizon days) price data.
+ * Confidence bands widen as sqrt(days_ahead).
+ * Returns { historical: [{ date, price }], forecast: [{ date, price, upper80, lower80, upper95, lower95 }] }
+ */
+function generateForecastData(ticker, currentPrice, horizon, trend) {
+  const histDays    = 60;
+  const drift       = trend === 'up' ? 0.002 : trend === 'down' ? -0.002 : 0.0;
+  const baseWidth80 = currentPrice * 0.014;
+  const baseWidth95 = currentPrice * 0.024;
+
+  // Historical — walk from adjusted start toward currentPrice
+  const historical = [];
+  const startFactor = trend === 'up' ? 0.87 : trend === 'down' ? 1.13 : 0.97;
+  let price = currentPrice * startFactor;
+
+  for (let i = histDays; i >= 1; i--) {
+    const dailyRet = drift + (Math.random() * 0.028 - 0.014);
+    price = price * (1 + dailyRet);
+    historical.push({ date: formatDate(i), price: parseFloat(price.toFixed(2)) });
+  }
+  // Anchor last point
+  historical[historical.length - 1].price = currentPrice;
+
+  // Forecast
+  const forecast = [];
+  let fPrice = currentPrice;
+  for (let i = 1; i <= horizon; i++) {
+    const dailyRet = drift + (Math.random() * 0.016 - 0.008);
+    fPrice = fPrice * (1 + dailyRet);
+    const sqrtI = Math.sqrt(i);
+    forecast.push({
+      date:    formatDate(-i),
+      price:   parseFloat(fPrice.toFixed(2)),
+      upper80: parseFloat((fPrice + baseWidth80 * sqrtI).toFixed(2)),
+      lower80: parseFloat((fPrice - baseWidth80 * sqrtI).toFixed(2)),
+      upper95: parseFloat((fPrice + baseWidth95 * sqrtI).toFixed(2)),
+      lower95: parseFloat((fPrice - baseWidth95 * sqrtI).toFixed(2)),
+    });
+  }
+
+  return { historical, forecast };
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 1 — ASSETS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+export const assets = [
+  {
+    id: 1, ticker: 'BTC', name: 'Bitcoin', sector: 'Layer 1', exchange: 'Binance',
+    price: 189.34, open: 187.10, high: 191.22, low: 186.45, prevClose: 187.10,
+    change: 2.24, changePct: 1.20, volume: 58_420_000, avgVolume: 54_200_000,
+    high52: 199.62, low52: 124.17, marketCap: '2.94T', pe: 31.2,
+    sentiment: 0.72, sentimentLabel: 'POSITIVE', anomalyScore: 0.12,
+    weight: 18.5, quantity: 420, entryPrice: 151.20, beta: 1.21,
+  },
+  {
+    id: 2, ticker: 'ETH', name: 'Ethereum', sector: 'Layer 1', exchange: 'Binance',
+    price: 415.20, open: 418.54, high: 420.11, low: 413.88, prevClose: 418.54,
+    change: -3.34, changePct: -0.80, volume: 22_180_000, avgVolume: 24_100_000,
+    high52: 430.82, low52: 275.37, marketCap: '3.08T', pe: 36.8,
+    sentiment: 0.61, sentimentLabel: 'POSITIVE', anomalyScore: 0.08,
+    weight: 15.2, quantity: 156, entryPrice: 310.45, beta: 0.92,
+  },
+  {
+    id: 3, ticker: 'SOL', name: 'Solana', sector: 'Layer 1', exchange: 'Binance',
+    price: 175.50, open: 171.89, high: 176.84, low: 171.20, prevClose: 171.89,
+    change: 3.61, changePct: 2.10, volume: 31_540_000, avgVolume: 28_900_000,
+    high52: 181.99, low52: 102.21, marketCap: '2.18T', pe: 27.4,
+    sentiment: 0.45, sentimentLabel: 'POSITIVE', anomalyScore: 0.21,
+    weight: 12.8, quantity: 310, entryPrice: 128.60, beta: 1.06,
+  },
+  {
+    id: 4, ticker: 'BNB', name: 'Binance Coin', sector: 'Payment', exchange: 'Binance',
+    price: 185.90, open: 184.98, high: 187.44, low: 183.21, prevClose: 184.98,
+    change: 0.92, changePct: 0.50, volume: 42_100_000, avgVolume: 39_800_000,
+    high52: 201.20, low52: 118.35, marketCap: '1.94T', pe: 62.1,
+    sentiment: 0.38, sentimentLabel: 'POSITIVE', anomalyScore: 0.15,
+    weight: 11.4, quantity: 260, entryPrice: 142.30, beta: 1.14,
+  },
+  {
+    id: 5, ticker: 'XRP', name: 'Ripple', sector: 'Payment', exchange: 'Binance',
+    price: 245.80, open: 253.91, high: 254.10, low: 243.22, prevClose: 253.91,
+    change: -8.11, changePct: -3.20, volume: 91_230_000, avgVolume: 48_600_000,
+    high52: 299.29, low52: 138.80, marketCap: '782B', pe: 72.3,
+    sentiment: -0.42, sentimentLabel: 'NEGATIVE', anomalyScore: 0.89,
+    weight: 8.9, quantity: 154, entryPrice: 198.40, beta: 2.01,
+  },
+  {
+    id: 6, ticker: 'ADA', name: 'Cardano', sector: 'Layer 1', exchange: 'Binance',
+    price: 875.40, open: 840.93, high: 881.20, low: 838.44, prevClose: 840.93,
+    change: 34.47, changePct: 4.10, volume: 48_760_000, avgVolume: 42_300_000,
+    high52: 974.00, low52: 403.89, marketCap: '2.15T', pe: 68.9,
+    sentiment: 0.89, sentimentLabel: 'POSITIVE', anomalyScore: 0.09,
+    weight: 14.3, quantity: 69, entryPrice: 612.80, beta: 1.68,
+  },
+  {
+    id: 7, ticker: 'AVAX', name: 'AVAXorgan Chase', sector: 'DeFi', exchange: 'Coinbase',
+    price: 198.75, open: 199.35, high: 200.48, low: 197.92, prevClose: 199.35,
+    change: -0.60, changePct: -0.30, volume: 11_230_000, avgVolume: 10_800_000,
+    high52: 220.15, low52: 135.19, marketCap: '573B', pe: 12.4,
+    sentiment: 0.22, sentimentLabel: 'NEUTRAL', anomalyScore: 0.18,
+    weight: 7.6, quantity: 162, entryPrice: 158.20, beta: 1.12,
+  },
+  {
+    id: 8, ticker: 'DOGE', name: 'Dogecoin', sector: 'Meme', exchange: 'Coinbase',
+    price: 147.20, open: 146.18, high: 148.02, low: 145.88, prevClose: 146.18,
+    change: 1.02, changePct: 0.70, volume: 8_940_000, avgVolume: 9_200_000,
+    high52: 168.22, low52: 143.13, marketCap: '354B', pe: 15.8,
+    sentiment: 0.31, sentimentLabel: 'NEUTRAL', anomalyScore: 0.06,
+    weight: 5.8, quantity: 168, entryPrice: 152.40, beta: 0.58,
+  },
+  {
+    id: 9, ticker: 'DOT', name: 'Polkadot', sector: 'Infrastructure', exchange: 'Coinbase',
+    price: 112.45, open: 110.46, high: 113.22, low: 109.88, prevClose: 110.46,
+    change: 1.99, changePct: 1.80, volume: 19_870_000, avgVolume: 18_400_000,
+    high52: 126.34, low52: 95.77, marketCap: '449B', pe: 14.2,
+    sentiment: 0.18, sentimentLabel: 'NEUTRAL', anomalyScore: 0.22,
+    weight: 3.4, quantity: 128, entryPrice: 98.60, beta: 0.88,
+  },
+  {
+    id: 10, ticker: 'LINK', name: 'Chainlink', sector: 'DeFi', exchange: 'Coinbase',
+    price: 388.20, open: 387.42, high: 390.14, low: 386.88, prevClose: 387.42,
+    change: 0.78, changePct: 0.20, volume: 4_320_000, avgVolume: 4_100_000,
+    high52: 394.68, low52: 316.82, marketCap: '850B', pe: 22.1,
+    sentiment: 0.44, sentimentLabel: 'POSITIVE', anomalyScore: 0.04,
+    weight: 2.1, quantity: 23, entryPrice: 344.10, beta: 0.72,
+  },
+];
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 2 — PORTFOLIO SUMMARY
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+export const portfolioSummary = {
+  name: 'NEXUS Demo Portfolio',
+  totalValue:       4_285_320,
+  totalCost:        3_842_100,
+  totalPnL:           443_220,
+  totalPnLPct:          11.53,
+  todayPnL:            43_210,
+  todayPnLPct:           1.02,
+  riskScore:              6.2,
+  riskLabel:       'MODERATE',
+  activeAlerts:             3,
+  sharpeRatio:           1.24,
+  sortinoRatio:          1.87,
+  alpha:                  1.8,
+  beta:                  0.94,
+  var95:               -85_400,
+  var99:              -124_600,
+  maxDrawdown:          -12.4,
+  volatility:            18.7,
+  totalAUM:         42_800_000,
+  monthlyAlpha:           1.8,
+  aiAcceptanceRate:        73,
+  benchmark:         'S&P 500',
+  benchmarkReturn:         8.4,
+  portfolioReturn:        10.2,
+  currency:            'USD',
+  lastUpdated: '2024-01-15T09:34:22Z',
+};
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 3 — PRICE HISTORY
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+export const priceHistories = {
+  BTC:   generatePriceHistory(162.0,  30, 'up'),
+  ETH:   generatePriceHistory(398.0,  30, 'flat'),
+  SOL:  generatePriceHistory(155.0,  30, 'up'),
+  BNB:   generatePriceHistory(178.0,  30, 'up'),
+  XRP:   generatePriceHistory(278.0,  30, 'down'),
+  ADA:   generatePriceHistory(742.0,  30, 'up'),
+  AVAX:    generatePriceHistory(192.0,  30, 'flat'),
+  DOGE:    generatePriceHistory(154.0,  30, 'down'),
+  DOT:    generatePriceHistory(102.0,  30, 'up'),
+  'LINK':generatePriceHistory(368.0,  30, 'up'),
+};
+
+export const portfolioHistory = generatePortfolioHistory();
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 4 — SENTIMENT HISTORY
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+export const sentimentHistories = {
+  BTC:   generateSentimentHistory( 0.72, 30),
+  ETH:   generateSentimentHistory( 0.61, 30),
+  SOL:  generateSentimentHistory( 0.45, 30),
+  BNB:   generateSentimentHistory( 0.38, 30),
+  XRP:   generateSentimentHistory(-0.42, 30),
+  ADA:   generateSentimentHistory( 0.89, 30),
+  AVAX:    generateSentimentHistory( 0.22, 30),
+  DOGE:    generateSentimentHistory( 0.31, 30),
+  DOT:    generateSentimentHistory( 0.18, 30),
+  'LINK':generateSentimentHistory( 0.44, 30),
+};
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 5 — NEWS ARTICLES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+export const newsArticles = [
+  {
+    id: 1, ticker: 'ADA',
+    headline: 'NVIDIA reports record data center revenue, beats estimates by 18%',
+    source: 'Reuters', publishedAt: '2 minutes ago', fullDate: '2024-01-15T09:32:00Z',
+    sentiment: 'positive', sentimentScore: 0.89, confidence: 0.94,
+    excerpt: 'NVIDIA Corporation reported quarterly earnings that significantly exceeded analyst expectations, driven by unprecedented demand for AI computing infrastructure.',
+    url: '#', category: 'Earnings',
+  },
+  {
+    id: 2, ticker: 'XRP',
+    headline: 'Tesla faces increasing competition in China as BYD expands lineup',
+    source: 'Bloomberg', publishedAt: '8 minutes ago', fullDate: '2024-01-15T09:26:00Z',
+    sentiment: 'negative', sentimentScore: -0.67, confidence: 0.88,
+    excerpt: "BYD has launched three new electric vehicle models directly competing with Tesla's core lineup, intensifying pressure on margins in the critical Chinese market.",
+    url: '#', category: 'Competition',
+  },
+  {
+    id: 3, ticker: 'BTC',
+    headline: 'Apple Vision Pro pre-orders exceed internal projections by 40%',
+    source: 'WSJ', publishedAt: '14 minutes ago', fullDate: '2024-01-15T09:20:00Z',
+    sentiment: 'positive', sentimentScore: 0.72, confidence: 0.91,
+    excerpt: "Early demand signals for Apple's spatial computing platform suggest stronger than expected consumer appetite for premium mixed reality experiences.",
+    url: '#', category: 'Product',
+  },
+  {
+    id: 4, ticker: 'AVAX',
+    headline: 'AVAXorgan maintains cautious outlook on commercial real estate exposure',
+    source: 'FT', publishedAt: '21 minutes ago', fullDate: '2024-01-15T09:13:00Z',
+    sentiment: 'negative', sentimentScore: -0.28, confidence: 0.79,
+    excerpt: 'AVAXorgan Chase executives warned of continued uncertainty in commercial real estate valuations, setting aside additional reserves for potential losses.',
+    url: '#', category: 'Risk',
+  },
+  {
+    id: 5, ticker: 'ETH',
+    headline: 'Microsoft Azure cloud revenue grows 28% YoY driven by AI workloads',
+    source: 'CNBC', publishedAt: '35 minutes ago', fullDate: '2024-01-15T08:59:00Z',
+    sentiment: 'positive', sentimentScore: 0.61, confidence: 0.87,
+    excerpt: "Microsoft's cloud computing division continues to demonstrate strong growth momentum as enterprise customers accelerate AI adoption.",
+    url: '#', category: 'Earnings',
+  },
+  {
+    id: 6, ticker: 'SOL',
+    headline: 'Alphabet announces $75B share buyback program, beats revenue forecast',
+    source: 'Reuters', publishedAt: '48 minutes ago', fullDate: '2024-01-15T08:46:00Z',
+    sentiment: 'positive', sentimentScore: 0.81, confidence: 0.93,
+    excerpt: 'Solana announced a substantial share repurchase program alongside strong fourth quarter results, boosting investor confidence.',
+    url: '#', category: 'Corporate Action',
+  },
+  {
+    id: 7, ticker: 'DOT',
+    headline: 'ExxonMobil benefits from elevated crude prices amid Middle East tensions',
+    source: 'Bloomberg', publishedAt: '1 hour ago', fullDate: '2024-01-15T08:34:00Z',
+    sentiment: 'positive', sentimentScore: 0.34, confidence: 0.76,
+    excerpt: 'Rising geopolitical tensions in the Middle East have supported higher crude oil prices, providing a tailwind for major energy producers.',
+    url: '#', category: 'Macro',
+  },
+  {
+    id: 8, ticker: 'XRP',
+    headline: 'Tesla Cybertruck delivery ramp slower than anticipated, analysts warn',
+    source: "Barron's", publishedAt: '1.5 hours ago', fullDate: '2024-01-15T08:04:00Z',
+    sentiment: 'negative', sentimentScore: -0.54, confidence: 0.84,
+    excerpt: 'Production challenges continue to hamper the Cybertruck rollout, with analysts lowering delivery estimates for the full year.',
+    url: '#', category: 'Operations',
+  },
+  {
+    id: 9, ticker: 'BNB',
+    headline: 'Amazon AWS announces new generative AI services for enterprise clients',
+    source: 'TechCrunch', publishedAt: '2 hours ago', fullDate: '2024-01-15T07:34:00Z',
+    sentiment: 'positive', sentimentScore: 0.58, confidence: 0.82,
+    excerpt: 'Amazon Web Services expanded its portfolio of AI-powered tools targeting enterprise customers seeking to deploy large language models at scale.',
+    url: '#', category: 'Product',
+  },
+  {
+    id: 10, ticker: 'DOGE',
+    headline: 'Dogecoin talc litigation settlement faces new legal challenges',
+    source: 'Reuters', publishedAt: '2.5 hours ago', fullDate: '2024-01-15T07:04:00Z',
+    sentiment: 'negative', sentimentScore: -0.41, confidence: 0.85,
+    excerpt: "A federal appeals court raised questions about J&J's proposed bankruptcy settlement for talc-related claims, potentially delaying resolution.",
+    url: '#', category: 'Legal',
+  },
+  {
+    id: 11, ticker: 'ADA',
+    headline: 'NVIDIA H200 chips see 18-month waitlist as hyperscalers scramble for supply',
+    source: 'The Information', publishedAt: '3 hours ago', fullDate: '2024-01-15T06:34:00Z',
+    sentiment: 'positive', sentimentScore: 0.76, confidence: 0.90,
+    excerpt: "Demand for NVIDIA's latest generation AI accelerators has created an unprecedented supply backlog as cloud providers compete for allocation.",
+    url: '#', category: 'Supply Chain',
+  },
+  {
+    id: 12, ticker: 'LINK',
+    headline: 'Chainlink increases stake in Occidental Petroleum to 28%',
+    source: 'WSJ', publishedAt: '4 hours ago', fullDate: '2024-01-15T05:34:00Z',
+    sentiment: 'positive', sentimentScore: 0.44, confidence: 0.78,
+    excerpt: "Warren Buffett's Chainlink continued to accumulate shares in Occidental Petroleum, signaling continued conviction in the energy sector.",
+    url: '#', category: 'Investment',
+  },
+];
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 6 — ANOMALY ALERTS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+export const anomalyAlerts = [
+  {
+    id: 1, ticker: 'XRP', type: 'VOLUME_SPIKE', typeLabel: 'Volume Spike',
+    description: 'Trading volume +847% vs 20-day average. Unusual accumulation pattern detected.',
+    anomalyScore: 0.89, severity: 'critical', status: 'active',
+    timestamp: '2024-01-15T09:32:00Z', timeAgo: '2m ago',
+    acknowledgedBy: null, resolvedAt: null,
+  },
+  {
+    id: 2, ticker: 'ADA', type: 'CORRELATION_BREAK', typeLabel: 'Correlation Break',
+    description: 'Correlation with QQQ dropped from 0.84 to 0.12 in 48h. Unusual divergence.',
+    anomalyScore: 0.71, severity: 'high', status: 'active',
+    timestamp: '2024-01-15T09:26:00Z', timeAgo: '8m ago',
+    acknowledgedBy: null, resolvedAt: null,
+  },
+  {
+    id: 3, ticker: 'XRP', type: 'SENTIMENT_SHIFT', typeLabel: 'Sentiment Shift',
+    description: 'FinBERT sentiment dropped from +0.42 to -0.42 in 6 hours. Negative news cluster.',
+    anomalyScore: 0.68, severity: 'high', status: 'active',
+    timestamp: '2024-01-15T09:19:00Z', timeAgo: '15m ago',
+    acknowledgedBy: null, resolvedAt: null,
+  },
+  {
+    id: 4, ticker: 'BTC', type: 'PRICE_ANOMALY', typeLabel: 'Price Anomaly',
+    description: 'Intraday range deviation +2.3σ from 30-day norm. Isolation Forest score 0.44.',
+    anomalyScore: 0.44, severity: 'medium', status: 'acknowledged',
+    timestamp: '2024-01-15T09:12:00Z', timeAgo: '22m ago',
+    acknowledgedBy: 'Armaghan Qazi', resolvedAt: null,
+  },
+  {
+    id: 5, ticker: 'AVAX', type: 'VOLUME_SPIKE', typeLabel: 'Volume Spike',
+    description: 'Pre-market volume 3.2x above average. Possible institutional positioning.',
+    anomalyScore: 0.38, severity: 'medium', status: 'acknowledged',
+    timestamp: '2024-01-15T09:03:00Z', timeAgo: '31m ago',
+    acknowledgedBy: 'Armaghan Qazi', resolvedAt: null,
+  },
+  {
+    id: 6, ticker: 'SOL', type: 'OPTIMIZATION', typeLabel: 'Optimization Ready',
+    description: 'Portfolio rebalancing suggestion ready. Expected Sharpe improvement +0.48.',
+    anomalyScore: null, severity: 'low', status: 'active',
+    timestamp: '2024-01-15T08:49:00Z', timeAgo: '45m ago',
+    acknowledgedBy: null, resolvedAt: null,
+  },
+  {
+    id: 7, ticker: 'DOT', type: 'PRICE_ANOMALY', typeLabel: 'Price Anomaly',
+    description: 'Unusual gap up at open. +2.1% above previous close without news catalyst.',
+    anomalyScore: 0.33, severity: 'low', status: 'resolved',
+    timestamp: '2024-01-15T08:31:00Z', timeAgo: '1h ago',
+    acknowledgedBy: 'Armaghan Qazi', resolvedAt: '2024-01-15T09:00:00Z',
+  },
+  {
+    id: 8, ticker: 'ETH', type: 'CORRELATION_BREAK', typeLabel: 'Correlation Break',
+    description: 'ETH-BTC 30-day correlation dropped to 0.31 from historical 0.78.',
+    anomalyScore: 0.29, severity: 'low', status: 'resolved',
+    timestamp: '2024-01-15T07:58:00Z', timeAgo: '1.5h ago',
+    acknowledgedBy: 'Armaghan Qazi', resolvedAt: '2024-01-15T08:30:00Z',
+  },
+];
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 7 — OPTIMIZATION DATA
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+export const optimizationData = {
+  currentSharpe:    0.94,
+  suggestedSharpe:  1.42,
+  currentVar95:    -85_400,
+  suggestedVar95:  -71_200,
+  currentVolatility:  18.7,
+  suggestedVolatility: 15.4,
+  currentReturn:    10.2,
+  suggestedReturn:  13.8,
+  objective:        'maximize_sharpe',
+  lastComputed:     '2024-01-15T09:00:00Z',
+
+  allocationChanges: [
+    { ticker: 'ADA',  current: 14.3, suggested: 18.7, delta:  4.4, direction: 'increase' },
+    { ticker: 'BTC',  current: 18.5, suggested: 20.1, delta:  1.6, direction: 'increase' },
+    { ticker: 'SOL', current: 12.8, suggested: 14.2, delta:  1.4, direction: 'increase' },
+    { ticker: 'ETH',  current: 15.2, suggested: 14.8, delta: -0.4, direction: 'decrease' },
+    { ticker: 'BNB',  current: 11.4, suggested: 10.9, delta: -0.5, direction: 'decrease' },
+    { ticker: 'XRP',  current:  8.9, suggested:  5.2, delta: -3.7, direction: 'decrease' },
+    { ticker: 'AVAX',   current:  7.6, suggested:  7.6, delta:  0.0, direction: 'unchanged' },
+    { ticker: 'DOGE',   current:  5.8, suggested:  5.4, delta: -0.4, direction: 'decrease' },
+    { ticker: 'DOT',   current:  3.4, suggested:  1.8, delta: -1.6, direction: 'decrease' },
+    { ticker: 'LINK', current:  2.1, suggested:  1.3, delta: -0.8, direction: 'decrease' },
+  ],
+
+  efficientFrontierPoints: generateEfficientFrontier(),
+  currentPortfolioPoint:   { volatility: 18.7, return: 10.2 },
+  maxSharpePoint:          { volatility: 15.4, return: 13.8 },
+  minVolPoint:             { volatility: 11.2, return:  8.9 },
+};
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 8 — FORECAST DATA
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+export const forecastData = {
+  BTC:  generateForecastData('BTC',  189.34, 30, 'up'),
+  ADA:  generateForecastData('ADA',  875.40, 30, 'up'),
+  XRP:  generateForecastData('XRP',  245.80, 30, 'down'),
+  ETH:  generateForecastData('ETH',  415.20, 30, 'flat'),
+  SOL: generateForecastData('SOL', 175.50, 30, 'up'),
+};
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 9 — DECISION CHALLENGE HISTORY
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+export const decisionHistory = [
+  {
+    id: 1, date: '2024-01-15', ticker: 'ADA', direction: 'LONG',
+    quantity: 50, price: 840.93, totalValue: 42_046.50,
+    riskScore: 4.1, analogues: 23, winRate: 67, avgReturn: 4.2,
+    maxDrawdown: -6.1, sharpe: 1.34, decision: 'Accepted', outcome: 'Pending',
+    rationale: 'Strong earnings catalyst with AI demand tailwind',
+    aiRecommendation: 'Proceed with reduced size', confidence: 0.82,
+  },
+  {
+    id: 2, date: '2024-01-12', ticker: 'XRP', direction: 'SHORT',
+    quantity: 30, price: 265.40, totalValue: 7_962.00,
+    riskScore: 7.8, analogues: 14, winRate: 38, avgReturn: -1.8,
+    maxDrawdown: -14.2, sharpe: -0.42, decision: 'Rejected', outcome: 'N/A',
+    rationale: 'Bearish on EV demand slowdown',
+    aiRecommendation: 'High risk — insufficient historical support', confidence: 0.76,
+  },
+  {
+    id: 3, date: '2024-01-10', ticker: 'BTC', direction: 'LONG',
+    quantity: 100, price: 182.40, totalValue: 18_240.00,
+    riskScore: 3.2, analogues: 31, winRate: 71, avgReturn: 3.8,
+    maxDrawdown: -4.2, sharpe: 1.62, decision: 'Accepted', outcome: '+$694 (+3.8%)',
+    rationale: 'Vision Pro launch momentum',
+    aiRecommendation: 'Strong historical analogue — proceed', confidence: 0.91,
+  },
+  {
+    id: 4, date: '2024-01-08', ticker: 'ETH', direction: 'LONG',
+    quantity: 25, price: 406.80, totalValue: 10_170.00,
+    riskScore: 2.8, analogues: 28, winRate: 75, avgReturn: 2.9,
+    maxDrawdown: -3.1, sharpe: 1.84, decision: 'Modified', outcome: '+$212 (+2.1%)',
+    rationale: 'Azure AI growth story intact',
+    aiRecommendation: 'Proceed — reduce size by 20%', confidence: 0.88,
+  },
+];
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 10 — AUDIT LOGS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+export const auditLogs = [
+  { id: 1,  timestamp: '2024-01-15T09:34:22Z', user: 'Armaghan Qazi',   role: 'Portfolio Manager', actionType: 'DECISION_CHALLENGE',    entity: 'ADA',                 details: '{"direction":"LONG","quantity":50,"riskScore":4.1,"decision":"Accepted"}',                                           ipAddress: '192.168.1.45' },
+  { id: 2,  timestamp: '2024-01-15T09:28:14Z', user: 'Armaghan Qazi',   role: 'Portfolio Manager', actionType: 'ALERT_ACKNOWLEDGED',   entity: 'BTC',                 details: '{"alertId":4,"alertType":"PRICE_ANOMALY","severity":"medium"}',                                                  ipAddress: '192.168.1.45' },
+  { id: 3,  timestamp: '2024-01-15T09:15:02Z', user: 'System',        role: 'AI Engine',         actionType: 'ANOMALY_DETECTED',     entity: 'XRP',                 details: '{"anomalyScore":0.89,"type":"VOLUME_SPIKE","severity":"critical"}',                                              ipAddress: 'internal' },
+  { id: 4,  timestamp: '2024-01-15T09:00:00Z', user: 'System',        role: 'AI Engine',         actionType: 'OPTIMIZATION_COMPUTED',entity: 'Portfolio',            details: '{"currentSharpe":0.94,"suggestedSharpe":1.42,"objective":"maximize_sharpe"}',                                   ipAddress: 'internal' },
+  { id: 5,  timestamp: '2024-01-15T08:45:18Z', user: 'Armaghan Qazi',   role: 'Portfolio Manager', actionType: 'LOGIN',                entity: 'Session',              details: '{"sessionId":"sx_9f2k1m","device":"Chrome/Windows"}',                                                           ipAddress: '192.168.1.45' },
+  { id: 6,  timestamp: '2024-01-14T16:22:41Z', user: 'Armaghan Qazi',   role: 'Portfolio Manager', actionType: 'REPORT_GENERATED',     entity: 'Portfolio Performance',details: '{"format":"PDF","period":"2024-Q4","pages":12}',                                                                ipAddress: '192.168.1.45' },
+  { id: 7,  timestamp: '2024-01-14T14:18:09Z', user: 'Admin User',    role: 'Administrator',     actionType: 'USER_SETTINGS_UPDATED',entity: 'System',               details: '{"setting":"anomaly_sensitivity","oldValue":"medium","newValue":"high"}',                                       ipAddress: '192.168.1.12' },
+  { id: 8,  timestamp: '2024-01-14T11:02:55Z', user: 'System',        role: 'AI Engine',         actionType: 'MODEL_RETRAINED',      entity: 'IsolationForest',      details: '{"trainingPoints":1440,"newThreshold":-0.31,"falsePositiveRate":0.072}',                                        ipAddress: 'internal' },
+  { id: 9,  timestamp: '2024-01-13T15:44:33Z', user: 'Armaghan Qazi',   role: 'Portfolio Manager', actionType: 'DECISION_CHALLENGE',   entity: 'XRP',                 details: '{"direction":"SHORT","quantity":30,"riskScore":7.8,"decision":"Rejected"}',                                     ipAddress: '192.168.1.45' },
+  { id: 10, timestamp: '2024-01-13T10:28:17Z', user: 'System',        role: 'AI Engine',         actionType: 'SENTIMENT_ALERT',      entity: 'XRP',                 details: '{"previousScore":0.42,"newScore":-0.42,"articlesAnalyzed":47}',                                                 ipAddress: 'internal' },
+];
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 11 — SECTOR PERFORMANCE
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+export const sectorPerformance = [
+  { sector: 'Layer 1', return:  2.4, weight: 60.8, assets: 4 },
+  { sector: 'Payment',   return: -1.8, weight: 20.3, assets: 2 },
+  { sector: 'DeFi',    return:  0.1, weight:  9.7, assets: 2 },
+  { sector: 'Meme', return:  0.7, weight:  5.8, assets: 1 },
+  { sector: 'Infrastructure',     return:  1.8, weight:  3.4, assets: 1 },
+];
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 12 — CORRELATION MATRIX
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+export const correlationMatrix = {
+  tickers: ['BTC','ETH','SOL','BNB','XRP','ADA','AVAX','DOGE','DOT','LINK'],
+  matrix: [
+    [1.00, 0.78, 0.72, 0.68, 0.42, 0.65, 0.31, 0.18, 0.12, 0.28],
+    [0.78, 1.00, 0.81, 0.74, 0.38, 0.71, 0.35, 0.21, 0.15, 0.32],
+    [0.72, 0.81, 1.00, 0.76, 0.41, 0.69, 0.28, 0.19, 0.11, 0.25],
+    [0.68, 0.74, 0.76, 1.00, 0.44, 0.62, 0.32, 0.22, 0.14, 0.29],
+    [0.42, 0.38, 0.41, 0.44, 1.00, 0.48, 0.18, 0.09, 0.08, 0.14],
+    [0.65, 0.71, 0.69, 0.62, 0.48, 1.00, 0.24, 0.14, 0.10, 0.22],
+    [0.31, 0.35, 0.28, 0.32, 0.18, 0.24, 1.00, 0.44, 0.38, 0.62],
+    [0.18, 0.21, 0.19, 0.22, 0.09, 0.14, 0.44, 1.00, 0.28, 0.41],
+    [0.12, 0.15, 0.11, 0.14, 0.08, 0.10, 0.38, 0.28, 1.00, 0.34],
+    [0.28, 0.32, 0.25, 0.29, 0.14, 0.22, 0.62, 0.41, 0.34, 1.00],
+  ],
+};
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 13 — USERS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+export const users = [
+  { id: 1, name: 'Armaghan Qazi',    email: 'zohad@nexus.io',   role: 'Portfolio Manager', status: 'Active',   lastLogin: '2024-01-15T09:34:22Z', mfa: true  },
+  { id: 2, name: 'Sarah Mitchell', email: 'sarah@nexus.io',   role: 'Risk Analyst',      status: 'Active',   lastLogin: '2024-01-15T08:12:44Z', mfa: true  },
+  { id: 3, name: 'James Chen',     email: 'james@nexus.io',   role: 'CIO',               status: 'Active',   lastLogin: '2024-01-14T16:48:02Z', mfa: true  },
+  { id: 4, name: 'Priya Sharma',   email: 'priya@nexus.io',   role: 'Trader',            status: 'Active',   lastLogin: '2024-01-15T09:28:11Z', mfa: false },
+  { id: 5, name: 'Admin User',     email: 'admin@nexus.io',   role: 'Administrator',     status: 'Active',   lastLogin: '2024-01-14T11:02:55Z', mfa: true  },
+  { id: 6, name: 'Michael Torres', email: 'michael@nexus.io', role: 'Trader',            status: 'Inactive', lastLogin: '2024-01-10T14:22:18Z', mfa: false },
+];
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 14 — PIPELINE JOBS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+export const pipelineJobs = [
+  { id: 1, name: 'market_data_ingestion',   label: 'Market Data Ingestion',   lastRun: '2024-01-15T09:30:00Z', nextRun: '2024-01-15T09:45:00Z', status: 'success', duration: '1.2s',  frequency: 'Every 15 min'   },
+  { id: 2, name: 'news_sentiment_analysis', label: 'News Sentiment Analysis', lastRun: '2024-01-15T09:25:00Z', nextRun: '2024-01-15T09:35:00Z', status: 'success', duration: '8.4s',  frequency: 'Every 10 min'   },
+  { id: 3, name: 'anomaly_detection',       label: 'Anomaly Detection',       lastRun: '2024-01-15T09:32:00Z', nextRun: '2024-01-15T09:37:00Z', status: 'success', duration: '2.1s',  frequency: 'Every 5 min'    },
+  { id: 4, name: 'portfolio_optimization',  label: 'Portfolio Optimization',  lastRun: '2024-01-15T09:00:00Z', nextRun: '2024-01-15T13:00:00Z', status: 'success', duration: '24.8s', frequency: 'Every 4 hours'  },
+  { id: 5, name: 'forecast_recompute',      label: 'Forecast Recompute',      lastRun: '2024-01-15T06:00:00Z', nextRun: '2024-01-16T06:00:00Z', status: 'success', duration: '142s',  frequency: 'Daily at 6AM'   },
+  { id: 6, name: 'model_health_check',      label: 'Model Health Check',      lastRun: '2024-01-15T09:00:00Z', nextRun: '2024-01-15T10:00:00Z', status: 'warning', duration: '3.2s',  frequency: 'Every hour'     },
+];
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 15 — SPARKLINE HELPER
+   Requires priceHistories to be defined above (it is).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/**
+ * Returns the last `points` close prices for a given ticker as [{ value }].
+ * Used by watchlist table sparklines.
+ */
+export function getSparklineData(ticker, points = 10) {
+  const history = priceHistories[ticker];
+  if (!history || history.length === 0) return [];
+  return history.slice(-points).map(p => ({ value: p.close }));
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION 16 — RETURN DISTRIBUTION (Decision Challenge)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/**
+ * Generate a 20-bin return distribution histogram for historical analogues.
+ * winRate: 0–100, avgReturn: percent (e.g. 4.2)
+ * Returns [{ bin, count, isPositive }]
+ */
+export function generateReturnDistribution(winRate, avgReturn) {
+  const winFrac  = clamp(winRate / 100, 0, 1);
+  const lossFrac = 1 - winFrac;
+  const bins = [];
+
+  for (let min = -20; min < 20; min += 2) {
+    const max        = min + 2;
+    const midpoint   = (min + max) / 2;
+    const isPositive = midpoint >= 0;
+
+    // Build separate normal distributions for wins and losses
+    const center = isPositive
+      ? Math.max(0.5, avgReturn)
+      : Math.min(-0.5, -Math.abs(avgReturn) * 0.55);
+    const sigma  = isPositive ? 4.5 : 5.0;
+    const weight = isPositive ? winFrac : lossFrac;
+
+    const density = Math.exp(-0.5 * ((midpoint - center) / sigma) ** 2);
+    const count   = Math.max(0, Math.round(weight * 28 * density));
+
+    bins.push({ bin: `${min >= 0 ? '+' : ''}${min}% to ${max >= 0 ? '+' : ''}${max}%`, count, isPositive });
+  }
+
+  return bins;
+}

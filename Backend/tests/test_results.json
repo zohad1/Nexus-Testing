@@ -1,0 +1,968 @@
+[
+  {
+    "test": "api_root",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:39:53.407789"
+  },
+  {
+    "test": "api_health",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:39:55.471063"
+  },
+  {
+    "test": "api_docs",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:39:57.541101"
+  },
+  {
+    "test": "openapi_json",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:39:59.752447"
+  },
+  {
+    "test": "cors_header",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:01.830886"
+  },
+  {
+    "test": "auth_routes_registered",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:03.916138"
+  },
+  {
+    "test": "upgrade_routes_registered",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:05.974128"
+  },
+  {
+    "test": "plan_route_registered",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:08.008956"
+  },
+  {
+    "test": "unauthorized_401",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:10.064699"
+  },
+  {
+    "test": "invalid_token_401",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:12.130893"
+  },
+  {
+    "test": "landing_loads",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:16.855116"
+  },
+  {
+    "test": "landing_navbar",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:17.351317"
+  },
+  {
+    "test": "landing_brand",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:17.867603"
+  },
+  {
+    "test": "landing_hero_h1",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:18.504813"
+  },
+  {
+    "test": "landing_cta_button",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:19.145858"
+  },
+  {
+    "test": "landing_features_section",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:19.698551"
+  },
+  {
+    "test": "landing_pricing_section",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:20.146009"
+  },
+  {
+    "test": "landing_analyst_plan",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:21.202053"
+  },
+  {
+    "test": "landing_trader_plan",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:21.779232"
+  },
+  {
+    "test": "landing_get_started_link",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:22.467465"
+  },
+  {
+    "test": "landing_login_link",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:22.870162"
+  },
+  {
+    "test": "landing_no_errors",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:25.088108"
+  },
+  {
+    "test": "landing_footer",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:25.677418"
+  },
+  {
+    "test": "landing_viewport_meta",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:26.309237"
+  },
+  {
+    "test": "landing_page_title",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:27.003823"
+  },
+  {
+    "test": "auth_login_page_loads",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:27.220416"
+  },
+  {
+    "test": "auth_email_input",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:33.553928"
+  },
+  {
+    "test": "auth_password_input",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:33.764543"
+  },
+  {
+    "test": "auth_submit_button",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:33.978128"
+  },
+  {
+    "test": "auth_empty_no_redirect",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:37.449525"
+  },
+  {
+    "test": "auth_wrong_password",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:40.030251"
+  },
+  {
+    "test": "auth_valid_login",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:41.167112"
+  },
+  {
+    "test": "auth_redirect_if_authed",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:43.454953"
+  },
+  {
+    "test": "auth_get_started_loads",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:43.635751"
+  },
+  {
+    "test": "auth_plan_selection_shown",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:44.852119"
+  },
+  {
+    "test": "auth_analyst_selectable",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:46.518352"
+  },
+  {
+    "test": "auth_name_field",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:59.854117"
+  },
+  {
+    "test": "auth_forgot_password_link",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:40:59.978322"
+  },
+  {
+    "test": "auth_forgot_page_loads",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:41:00.158448"
+  },
+  {
+    "test": "auth_api_returns_token",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:41:02.397679"
+  },
+  {
+    "test": "auth_api_me",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:41:06.751552"
+  },
+  {
+    "test": "auth_api_wrong_pass_401",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:41:09.070248"
+  },
+  {
+    "test": "auth_logout",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:41:13.311323"
+  },
+  {
+    "test": "dashboard_loads",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:41:26.398567"
+  },
+  {
+    "test": "dashboard_sidebar",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:41:40.152720"
+  },
+  {
+    "test": "dashboard_nav_links",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:41:42.704752"
+  },
+  {
+    "test": "dashboard_ticker",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:41:46.214422"
+  },
+  {
+    "test": "dashboard_kpi_cards",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:41:49.999124"
+  },
+  {
+    "test": "dashboard_no_errors",
+    "status": "FAIL",
+    "detail": "[{'level': 'SEVERE', 'message': 'http://localhost:8000/auth/login - Failed to load resource: the server responded with a status of 401 (Unauthorized)', 'source': 'network', 'timestamp': 1778326840025}, {'level': 'SEVERE', 'message': 'http://localhost:8000/users/my-plan - Failed to load resource: the server responded with a status of 403 (Forbidden)', 'source': 'network', 'timestamp': 1778326841006}]",
+    "ts": "2026-05-09T11:41:53.273005"
+  },
+  {
+    "test": "dashboard_title",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:41:55.685277"
+  },
+  {
+    "test": "dashboard_nav_market",
+    "status": "SKIP",
+    "detail": "Message: no such element: Unable to locate element: {\"method\":\"xpath\",\"selector\":\"//a[contains(@href,'market') or contains(translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'market')]\"}\n  (Session info: chrome=147.0.7727.138); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception\nStacktrace:\n\tchromedriver!GetHandleVerifier [0xa6b373+10553]\n\tchromedriver!GetHandleVerifier [0xa6b4a4+10684]\n\tchromedriver!(No symbol) [0x871e10]\n\tchromedriver!(No symbol) [0x8ba9da]\n\tchromedriver!(No symbol) [0x8bac7b]\n\tchromedriver!(No symbol) [0x8fd162]\n\tchromedriver!(No symbol) [0x8dd8b4]\n\tchromedriver!(No symbol) [0x8faa36]\n\tchromedriver!(No symbol) [0x8dd606]\n\tchromedriver!(No symbol) [0x8b0039]\n\tchromedriver!(No symbol) [0x8b0df4]\n\tchromedriver!GetHandleVerifier [0xceddb4+292f94]\n\tchromedriver!GetHandleVerifier [0xce937d+28e55d]\n\tchromedriver!GetHandleVerifier [0xd08215+2ad3f5]\n\tchromedriver!GetHandleVerifier [0xa84c18+29df8]\n\tchromedriver!GetHandleVerifier [0xa8c6fd+318dd]\n\tchromedriver!GetHandleVerifier [0xa73c78+18e58]\n\tchromedriver!GetHandleVerifier [0xa73e42+19022]\n\tchromedriver!GetHandleVerifier [0xa5d45f+263f]\n\tKERNEL32!BaseThreadInitThunk [0x75c75d49+19]\n\tntdll!RtlInitializeExceptionChain [0x7765d83b+6b]\n\tntdll!RtlGetAppContainerNamedObjectPath [0x7765d7c1+231]\n",
+    "ts": "2026-05-09T11:42:12.803864"
+  },
+  {
+    "test": "dashboard_nav_sentiment",
+    "status": "SKIP",
+    "detail": "Message: no such element: Unable to locate element: {\"method\":\"xpath\",\"selector\":\"//a[contains(@href,'sentiment') or contains(translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'sentiment')]\"}\n  (Session info: chrome=147.0.7727.138); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception\nStacktrace:\n\tchromedriver!GetHandleVerifier [0xa6b373+10553]\n\tchromedriver!GetHandleVerifier [0xa6b4a4+10684]\n\tchromedriver!(No symbol) [0x871e10]\n\tchromedriver!(No symbol) [0x8ba9da]\n\tchromedriver!(No symbol) [0x8bac7b]\n\tchromedriver!(No symbol) [0x8fd162]\n\tchromedriver!(No symbol) [0x8dd8b4]\n\tchromedriver!(No symbol) [0x8faa36]\n\tchromedriver!(No symbol) [0x8dd606]\n\tchromedriver!(No symbol) [0x8b0039]\n\tchromedriver!(No symbol) [0x8b0df4]\n\tchromedriver!GetHandleVerifier [0xceddb4+292f94]\n\tchromedriver!GetHandleVerifier [0xce937d+28e55d]\n\tchromedriver!GetHandleVerifier [0xd08215+2ad3f5]\n\tchromedriver!GetHandleVerifier [0xa84c18+29df8]\n\tchromedriver!GetHandleVerifier [0xa8c6fd+318dd]\n\tchromedriver!GetHandleVerifier [0xa73c78+18e58]\n\tchromedriver!GetHandleVerifier [0xa73e42+19022]\n\tchromedriver!GetHandleVerifier [0xa5d45f+263f]\n\tKERNEL32!BaseThreadInitThunk [0x75c75d49+19]\n\tntdll!RtlInitializeExceptionChain [0x7765d83b+6b]\n\tntdll!RtlGetAppContainerNamedObjectPath [0x7765d7c1+231]\n",
+    "ts": "2026-05-09T11:42:29.744057"
+  },
+  {
+    "test": "dashboard_nav_portfolio",
+    "status": "SKIP",
+    "detail": "Message: no such element: Unable to locate element: {\"method\":\"xpath\",\"selector\":\"//a[contains(@href,'portfolio') or contains(translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'portfolio')]\"}\n  (Session info: chrome=147.0.7727.138); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception\nStacktrace:\n\tchromedriver!GetHandleVerifier [0xa6b373+10553]\n\tchromedriver!GetHandleVerifier [0xa6b4a4+10684]\n\tchromedriver!(No symbol) [0x871e10]\n\tchromedriver!(No symbol) [0x8ba9da]\n\tchromedriver!(No symbol) [0x8bac7b]\n\tchromedriver!(No symbol) [0x8fd162]\n\tchromedriver!(No symbol) [0x8dd8b4]\n\tchromedriver!(No symbol) [0x8faa36]\n\tchromedriver!(No symbol) [0x8dd606]\n\tchromedriver!(No symbol) [0x8b0039]\n\tchromedriver!(No symbol) [0x8b0df4]\n\tchromedriver!GetHandleVerifier [0xceddb4+292f94]\n\tchromedriver!GetHandleVerifier [0xce937d+28e55d]\n\tchromedriver!GetHandleVerifier [0xd08215+2ad3f5]\n\tchromedriver!GetHandleVerifier [0xa84c18+29df8]\n\tchromedriver!GetHandleVerifier [0xa8c6fd+318dd]\n\tchromedriver!GetHandleVerifier [0xa73c78+18e58]\n\tchromedriver!GetHandleVerifier [0xa73e42+19022]\n\tchromedriver!GetHandleVerifier [0xa5d45f+263f]\n\tKERNEL32!BaseThreadInitThunk [0x75c75d49+19]\n\tntdll!RtlInitializeExceptionChain [0x7765d83b+6b]\n\tntdll!RtlGetAppContainerNamedObjectPath [0x7765d7c1+231]\n",
+    "ts": "2026-05-09T11:42:47.082422"
+  },
+  {
+    "test": "dashboard_nav_settings",
+    "status": "SKIP",
+    "detail": "Message: no such element: Unable to locate element: {\"method\":\"xpath\",\"selector\":\"//a[contains(@href,'settings') or contains(translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'settings')]\"}\n  (Session info: chrome=147.0.7727.138); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception\nStacktrace:\n\tchromedriver!GetHandleVerifier [0xa6b373+10553]\n\tchromedriver!GetHandleVerifier [0xa6b4a4+10684]\n\tchromedriver!(No symbol) [0x871e10]\n\tchromedriver!(No symbol) [0x8ba9da]\n\tchromedriver!(No symbol) [0x8bac7b]\n\tchromedriver!(No symbol) [0x8fd162]\n\tchromedriver!(No symbol) [0x8dd8b4]\n\tchromedriver!(No symbol) [0x8faa36]\n\tchromedriver!(No symbol) [0x8dd606]\n\tchromedriver!(No symbol) [0x8b0039]\n\tchromedriver!(No symbol) [0x8b0df4]\n\tchromedriver!GetHandleVerifier [0xceddb4+292f94]\n\tchromedriver!GetHandleVerifier [0xce937d+28e55d]\n\tchromedriver!GetHandleVerifier [0xd08215+2ad3f5]\n\tchromedriver!GetHandleVerifier [0xa84c18+29df8]\n\tchromedriver!GetHandleVerifier [0xa8c6fd+318dd]\n\tchromedriver!GetHandleVerifier [0xa73c78+18e58]\n\tchromedriver!GetHandleVerifier [0xa73e42+19022]\n\tchromedriver!GetHandleVerifier [0xa5d45f+263f]\n\tKERNEL32!BaseThreadInitThunk [0x75c75d49+19]\n\tntdll!RtlInitializeExceptionChain [0x7765d83b+6b]\n\tntdll!RtlGetAppContainerNamedObjectPath [0x7765d7c1+231]\n",
+    "ts": "2026-05-09T11:42:52.349673"
+  },
+  {
+    "test": "dashboard_user_name",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:42:55.593632"
+  },
+  {
+    "test": "market_loads",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:42:56.019167"
+  },
+  {
+    "test": "market_shows_assets",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:42:59.241787"
+  },
+  {
+    "test": "market_price_column",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:43:02.440510"
+  },
+  {
+    "test": "market_change_column",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:43:05.789230"
+  },
+  {
+    "test": "market_search",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:43:07.997146"
+  },
+  {
+    "test": "market_clickable_rows",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:43:11.276667"
+  },
+  {
+    "test": "sentiment_loads",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:43:11.752068"
+  },
+  {
+    "test": "sentiment_gauge",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:43:15.086472"
+  },
+  {
+    "test": "sentiment_no_crash",
+    "status": "FAIL",
+    "detail": "[{'level': 'SEVERE', 'message': 'http://localhost:8000/users/my-plan - Failed to load resource: the server responded with a status of 403 (Forbidden)', 'source': 'network', 'timestamp': 1778326914226}, {'level': 'SEVERE', 'message': 'http://localhost:8000/users/my-plan - Failed to load resource: the server responded with a status of 403 (Forbidden)', 'source': 'network', 'timestamp': 1778326915676}]",
+    "ts": "2026-05-09T11:43:18.371259"
+  },
+  {
+    "test": "sentiment_social_data",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:43:21.683116"
+  },
+  {
+    "test": "anomaly_loads",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:43:22.327983"
+  },
+  {
+    "test": "anomaly_table",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:43:25.676998"
+  },
+  {
+    "test": "anomaly_severity",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:43:29.079113"
+  },
+  {
+    "test": "anomaly_filter",
+    "status": "SKIP",
+    "detail": "",
+    "ts": "2026-05-09T11:43:34.386870"
+  },
+  {
+    "test": "anomaly_api_endpoint",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:43:36.452920"
+  },
+  {
+    "test": "anomaly_date_range",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:43:38.734803"
+  },
+  {
+    "test": "anomaly_no_crash",
+    "status": "FAIL",
+    "detail": "[{'level': 'SEVERE', 'message': 'http://localhost:8000/users/my-plan - Failed to load resource: the server responded with a status of 403 (Forbidden)', 'source': 'network', 'timestamp': 1778327001669}, {'level': 'SEVERE', 'message': 'http://localhost:8000/users/my-plan - Failed to load resource: the server responded with a status of 403 (Forbidden)', 'source': 'network', 'timestamp': 1778327001669}]",
+    "ts": "2026-05-09T11:43:41.973742"
+  },
+  {
+    "test": "anomaly_pagination",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:43:45.205009"
+  },
+  {
+    "test": "lock_ai_signals",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:43:48.401834"
+  },
+  {
+    "test": "lock_trading_terminal",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:43:51.656303"
+  },
+  {
+    "test": "lock_decision_engine",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:43:54.924382"
+  },
+  {
+    "test": "lock_forecast",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:43:58.101823"
+  },
+  {
+    "test": "lock_upgrade_cta",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:44:01.312892"
+  },
+  {
+    "test": "lock_shows_current_plan",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:44:04.500691"
+  },
+  {
+    "test": "lock_dashboard_open",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:44:06.791737"
+  },
+  {
+    "test": "lock_portfolio_open",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:44:09.042331"
+  },
+  {
+    "test": "lock_market_open",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:44:11.360301"
+  },
+  {
+    "test": "lock_spinner_gone",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:44:16.697682"
+  },
+  {
+    "test": "portfolio_loads",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:44:17.123101"
+  },
+  {
+    "test": "portfolio_content",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:44:20.364401"
+  },
+  {
+    "test": "portfolio_add_button",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:44:22.790806"
+  },
+  {
+    "test": "portfolio_total_value",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:44:26.162275"
+  },
+  {
+    "test": "portfolio_no_crash",
+    "status": "FAIL",
+    "detail": "",
+    "ts": "2026-05-09T11:44:29.561455"
+  },
+  {
+    "test": "portfolio_pnl",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:44:32.851513"
+  },
+  {
+    "test": "portfolio_chart",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:44:39.143696"
+  },
+  {
+    "test": "technical_loads",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:44:39.302205"
+  },
+  {
+    "test": "technical_chart",
+    "status": "SKIP",
+    "detail": "",
+    "ts": "2026-05-09T11:44:52.542518"
+  },
+  {
+    "test": "technical_symbol",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:44:54.700272"
+  },
+  {
+    "test": "technical_timeframes",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:44:56.921186"
+  },
+  {
+    "test": "technical_indicators",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:44:59.118960"
+  },
+  {
+    "test": "technical_rsi",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:45:01.284122"
+  },
+  {
+    "test": "technical_macd",
+    "status": "SKIP",
+    "detail": "",
+    "ts": "2026-05-09T11:45:03.422050"
+  },
+  {
+    "test": "technical_chatbot",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:45:05.558798"
+  },
+  {
+    "test": "technical_chat_input",
+    "status": "SKIP",
+    "detail": "",
+    "ts": "2026-05-09T11:45:10.723532"
+  },
+  {
+    "test": "technical_no_crash",
+    "status": "FAIL",
+    "detail": "[{'level': 'SEVERE', 'message': 'http://localhost:8000/users/my-plan - Failed to load resource: the server responded with a status of 403 (Forbidden)', 'source': 'network', 'timestamp': 1778327072839}, {'level': 'SEVERE', 'message': 'http://localhost:8000/users/my-plan - Failed to load resource: the server responded with a status of 403 (Forbidden)', 'source': 'network', 'timestamp': 1778327072839}]",
+    "ts": "2026-05-09T11:45:14.842267"
+  },
+  {
+    "test": "technical_volume",
+    "status": "SKIP",
+    "detail": "",
+    "ts": "2026-05-09T11:45:17.957144"
+  },
+  {
+    "test": "technical_price_display",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:45:21.109747"
+  },
+  {
+    "test": "technical_drawing_tools",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:45:24.210041"
+  },
+  {
+    "test": "technical_export",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:45:27.361657"
+  },
+  {
+    "test": "settings_loads",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:45:27.662558"
+  },
+  {
+    "test": "settings_profile_section",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:45:29.902224"
+  },
+  {
+    "test": "settings_plan_section",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:45:32.128511"
+  },
+  {
+    "test": "settings_current_plan",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:45:34.378540"
+  },
+  {
+    "test": "settings_upgrade_btn",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:45:36.664659"
+  },
+  {
+    "test": "settings_change_password",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:45:38.908459"
+  },
+  {
+    "test": "settings_notifications",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:45:41.159018"
+  },
+  {
+    "test": "settings_no_crash",
+    "status": "FAIL",
+    "detail": "",
+    "ts": "2026-05-09T11:45:44.424012"
+  },
+  {
+    "test": "gs_step0_plans",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:45:46.579715"
+  },
+  {
+    "test": "gs_plan_cards",
+    "status": "SKIP",
+    "detail": "",
+    "ts": "2026-05-09T11:45:51.731632"
+  },
+  {
+    "test": "gs_free_label",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:45:53.875750"
+  },
+  {
+    "test": "gs_trader_price",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:45:55.993680"
+  },
+  {
+    "test": "gs_step_indicator",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:45:58.159196"
+  },
+  {
+    "test": "gs_form_validation",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:46:01.352370"
+  },
+  {
+    "test": "gs_password_strength",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:46:04.071998"
+  },
+  {
+    "test": "gs_otp_boxes",
+    "status": "SKIP",
+    "detail": "Found 0 boxes",
+    "ts": "2026-05-09T11:46:08.195218"
+  },
+  {
+    "test": "gs_back_link",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:46:09.295253"
+  },
+  {
+    "test": "gs_trader_notice",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:46:11.397322"
+  },
+  {
+    "test": "admin_login_loads",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:46:27.455047"
+  },
+  {
+    "test": "admin_dashboard",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:46:29.598723"
+  },
+  {
+    "test": "admin_users_page",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:46:31.729079"
+  },
+  {
+    "test": "admin_upgrade_requests",
+    "status": "SKIP",
+    "detail": "",
+    "ts": "2026-05-09T11:46:33.833323"
+  },
+  {
+    "test": "admin_upgrade_filter_tabs",
+    "status": "SKIP",
+    "detail": "",
+    "ts": "2026-05-09T11:46:35.913803"
+  },
+  {
+    "test": "admin_sidebar_nav",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:46:37.993770"
+  },
+  {
+    "test": "admin_api_upgrade_all",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:46:42.262124"
+  },
+  {
+    "test": "admin_no_anon_access",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:46:44.319783"
+  },
+  {
+    "test": "admin_analyst_blocked",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:46:48.615664"
+  },
+  {
+    "test": "admin_stats_widget",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:46:51.700185"
+  },
+  {
+    "test": "admin_no_crash",
+    "status": "PASS",
+    "detail": "[]",
+    "ts": "2026-05-09T11:46:54.786109"
+  },
+  {
+    "test": "admin_invalid_login",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:46:59.556576"
+  },
+  {
+    "test": "api_login_access_token",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:47:01.873131"
+  },
+  {
+    "test": "api_refresh_token_present",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:47:04.119225"
+  },
+  {
+    "test": "api_login_role",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:47:06.376161"
+  },
+  {
+    "test": "api_me_endpoint",
+    "status": "SKIP",
+    "detail": "No token",
+    "ts": "2026-05-09T11:47:08.421702"
+  },
+  {
+    "test": "api_my_plan",
+    "status": "SKIP",
+    "detail": "No token",
+    "ts": "2026-05-09T11:47:08.423207"
+  },
+  {
+    "test": "api_my_plan_features",
+    "status": "SKIP",
+    "detail": "No token",
+    "ts": "2026-05-09T11:47:08.425215"
+  },
+  {
+    "test": "api_analyst_role",
+    "status": "SKIP",
+    "detail": "No token",
+    "ts": "2026-05-09T11:47:08.426213"
+  },
+  {
+    "test": "api_submit_upgrade",
+    "status": "SKIP",
+    "detail": "No token",
+    "ts": "2026-05-09T11:47:08.428730"
+  },
+  {
+    "test": "api_my_upgrade_requests",
+    "status": "SKIP",
+    "detail": "No token",
+    "ts": "2026-05-09T11:47:08.429727"
+  },
+  {
+    "test": "api_admin_list_upgrades",
+    "status": "SKIP",
+    "detail": "No admin token",
+    "ts": "2026-05-09T11:47:10.487733"
+  },
+  {
+    "test": "api_token_refresh",
+    "status": "SKIP",
+    "detail": "",
+    "ts": "2026-05-09T11:47:12.534102"
+  },
+  {
+    "test": "api_logout",
+    "status": "SKIP",
+    "detail": "No token",
+    "ts": "2026-05-09T11:47:12.535100"
+  },
+  {
+    "test": "api_register_always_analyst",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:47:17.223514"
+  },
+  {
+    "test": "api_forgot_password",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:47:21.903970"
+  },
+  {
+    "test": "api_change_password_auth_required",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:47:23.971452"
+  },
+  {
+    "test": "api_list_users_admin_only",
+    "status": "SKIP",
+    "detail": "",
+    "ts": "2026-05-09T11:47:23.973455"
+  },
+  {
+    "test": "api_security_schemes",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:47:26.031161"
+  },
+  {
+    "test": "rate_limit_login",
+    "status": "PASS",
+    "detail": "Statuses: [429, 429, 429, 429, 429, 429, 401]",
+    "ts": "2026-05-09T11:47:41.153697"
+  },
+  {
+    "test": "rate_limit_send_code",
+    "status": "PASS",
+    "detail": "Statuses: [200, 200, 429, 429, 429]",
+    "ts": "2026-05-09T11:47:59.475455"
+  },
+  {
+    "test": "responsive_landing_mobile",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:48:02.576922"
+  },
+  {
+    "test": "responsive_app_tablet",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:48:06.778712"
+  },
+  {
+    "test": "responsive_login_mobile",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:48:09.698974"
+  },
+  {
+    "test": "nav_landing_to_getstarted",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:48:14.540152"
+  },
+  {
+    "test": "nav_landing_to_login",
+    "status": "SKIP",
+    "detail": "Message: no such element: Unable to locate element: {\"method\":\"xpath\",\"selector\":\"//a[contains(@href,'login') or contains(translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'login') or contains(translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'sign in')]\"}\n  (Session info: chrome=147.0.7727.138); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception\nStacktrace:\n\tchromedriver!GetHandleVerifier [0xa6b373+10553]\n\tchromedriver!GetHandleVerifier [0xa6b4a4+10684]\n\tchromedriver!(No symbol) [0x871e10]\n\tchromedriver!(No symbol) [0x8ba9da]\n\tchromedriver!(No symbol) [0x8bac7b]\n\tchromedriver!(No symbol) [0x8fd162]\n\tchromedriver!(No symbol) [0x8dd8b4]\n\tchromedriver!(No symbol) [0x8faa36]\n\tchromedriver!(No symbol) [0x8dd606]\n\tchromedriver!(No symbol) [0x8b0039]\n\tchromedriver!(No symbol) [0x8b0df4]\n\tchromedriver!GetHandleVerifier [0xceddb4+292f94]\n\tchromedriver!GetHandleVerifier [0xce937d+28e55d]\n\tchromedriver!GetHandleVerifier [0xd08215+2ad3f5]\n\tchromedriver!GetHandleVerifier [0xa84c18+29df8]\n\tchromedriver!GetHandleVerifier [0xa8c6fd+318dd]\n\tchromedriver!GetHandleVerifier [0xa73c78+18e58]\n\tchromedriver!GetHandleVerifier [0xa73e42+19022]\n\tchromedriver!GetHandleVerifier [0xa5d45f+263f]\n\tKERNEL32!BaseThreadInitThunk [0x75c75d49+19]\n\tntdll!RtlInitializeExceptionChain [0x7765d83b+6b]\n\tntdll!RtlGetAppContainerNamedObjectPath [0x7765d7c1+231]\n",
+    "ts": "2026-05-09T11:48:18.949096"
+  },
+  {
+    "test": "nav_protected_redirect",
+    "status": "SKIP",
+    "detail": "App uses in-memory auth; got http://localhost:5179/app/dashboard",
+    "ts": "2026-05-09T11:48:23.121629"
+  },
+  {
+    "test": "nav_404",
+    "status": "SKIP",
+    "detail": "",
+    "ts": "2026-05-09T11:48:25.283361"
+  },
+  {
+    "test": "nav_admin_route_blocked",
+    "status": "PASS",
+    "detail": "",
+    "ts": "2026-05-09T11:48:29.586638"
+  }
+]
