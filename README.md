@@ -19,21 +19,4 @@ A high-density, AI-powered cryptocurrency intelligence platform for institutiona
 - **Data Visualization:** Lightweight Charts (`lightweight-charts` v5)
 - **Icons:** Lucide React
 
-## Getting Started
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Armaghan195/Nexus.git
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Run the development server:
-   ```bash
-   npm run dev
-   ```
-
-4. Navigate to `http://localhost:5173` to view the landing page. Click "Client Login" to access the `/app` dashboard.
